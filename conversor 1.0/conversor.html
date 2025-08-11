@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Conversor de Medidas</title>
+    <style>
+        :root {
+            --bg-color: #eef2f3;
+            --container-color: #ffffff;
+            --text-color: #333;
+            --button-color: #007BFF;
+            --button-hover: #0056b3;
+        }
+
+        body.dark {
+            --bg-color: #1e1e1e;
+            --container-color: #2b2b2b;
+            --text-color: #f5f5f5;
+            --button-color: #ff9800;
+            --button-hover: #e68900;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: var(--bg-color);
+            margin: 0;
+            transition: background-color 0.3s ease;
+        }
+        .container {
+            background-color: var(--container-color);
+            padding: 25px 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            color: var(--text-color);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .container h2 {
+            margin-bottom: 15px;
+        }
+        input[type="number"] {
+            width: 120px;
+            padding: 8px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        select {
+            padding: 8px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button {
+            padding: 8px 16px;
+            margin: 5px;
+            border: none;
+            border-radius: 6px;
+            background-color: var(--button-color);
+            color: white;
+            cursor: pointer;
+            font-size: 15px;
+            transition: background-color 0.2s;
+        }
+        button:hover {
+            background-color: var(--button-hover);
+        }
+        #resultado {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+            font-size: 18px;
+            color: var(--text-color);
+            min-height: 25px;
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+        #resultado.highlight {
+            transform: scale(1.2);
+            color: #28a745;
+        }
+        .toggle-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background-color: var(--button-color);
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.2s;
+        }
+        .toggle-btn:hover {
+            background-color: var(--button-hover);
+        }
+    </style>
+</head>
+<body>
+
+    <button class="toggle-btn" onclick="toggleTheme()">🌙 Modo Escuro</button>
+
+    <div class="container">
+        <h2>Conversor de Medidas</h2>
+        <input type="number" id="valor" placeholder="Digite o valor" oninput="converter()">
+        <br>
+        <select id="tipoConversao" onchange="converter()">
+            <option value="cmToM">cm ➡ m</option>
+            <option value="mToCm">m ➡ cm</option>
+            <option value="cm2ToM2">cm² ➡ m²</option>
+            <option value="m2ToCm2">m² ➡ cm²</option>
+        </select>
+        <br>
+        <span id="resultado">Resultado</span>
+    </div>
+
+    <script>
+        function animarResultado(texto) {
+            const resultado = document.getElementById("resultado");
+            resultado.textContent = texto;
+            resultado.classList.add("highlight");
+            setTimeout(() => resultado.classList.remove("highlight"), 400);
+        }
+
+        function converter() {
+            let valor = parseFloat(document.getElementById("valor").value);
+            let tipo = document.getElementById("tipoConversao").value;
+
+            if (isNaN(valor)) {
+                animarResultado("Insira um valor válido");
+                return;
+            }
+
+            let resultado;
+            switch(tipo) {
+                case "cmToM":
+                    resultado = valor / 100 + " m";
+                    break;
+                case "mToCm":
+                    resultado = valor * 100 + " cm";
+                    break;
+                case "cm2ToM2":
+                    resultado = (valor / 10000).toFixed(4) + " m²";
+                    break;
+                case "m2ToCm2":
+                    resultado = (valor * 10000).toFixed(2) + " cm²";
+                    break;
+            }
+            animarResultado(resultado);
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle("dark");
+            let btn = document.querySelector(".toggle-btn");
+            if (document.body.classList.contains("dark")) {
+                btn.textContent = "☀️ Modo Claro";
+            } else {
+                btn.textContent = "🌙 Modo Escuro";
+            }
+        }
+    </script>
+
+</body>
+</html>
